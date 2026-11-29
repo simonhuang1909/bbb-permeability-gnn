@@ -64,7 +64,7 @@ The partial dependence curves themselves match the physics of passive diffusion 
 
 ### Graph Branch: Atom-Level Occlusion
 
-Masking each atom's feature vector one by one (while keeping graph connectivity and global descriptors fixed) measures the local sensitivity of the GNN branch via raw logit shifts $\Delta \text{logit}_i = \text{logit}_{\text{orig}} - \text{logit}_{\text{masked}}$, avoiding `float32` sigmoid saturation on high-confidence predictions.
+Masking each atom's feature vector one by one (while keeping graph connectivity and global descriptors fixed) measures the local sensitivity of the GNN branch via raw logit shifts $\Delta \text{logit}\_i = \text{logit}\_{\text{orig}} - \text{logit}\_{\text{masked}}$, avoiding `float32` sigmoid saturation on high-confidence predictions.
 
 ![Atom-level occlusion explanations on four test molecules](assets/molecule_explanations.png)
 
