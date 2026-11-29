@@ -4,3 +4,6 @@ data/
 *.pyc
 *.pt
 .ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db
