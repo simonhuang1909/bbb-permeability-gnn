@@ -3,13 +3,13 @@ from rdkit import Chem
 from tdc.single_pred import ADME
 from torch_geometric.data import Data
 
-#Téléchargement des données et application d'un Scaffold Split train/valid/test
+#Downloading data and Scaffold Split
 def load_bbbp_splits():
     data = ADME(name="BBB_Martins")
     splits = data.get_split(method="scaffold")
     return splits["train"], splits["valid"], splits["test"]
 
-#Convertit une molécule SMILES en graphe Pytorch Geometric
+#SMILES molecule to Torch Geometric Data graph conversion
 def smiles_to_graph(smiles: str, label: float) -> Data | None:
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
@@ -47,7 +47,7 @@ def smiles_to_graph(smiles: str, label: float) -> Data | None:
     y = torch.tensor([float(label)], dtype=torch.float)
     return Data(x=x, edge_index=edge_index, edge_attr=edge_attr, y=y, smiles=smiles)
 
-#Transforme un DataFrame TDC (colonnes 'Drug' et 'Y') en liste de graphes
+#Transform a TDC DataFrame ('Drug' and 'Y' columns) into a graph list
 def build_graph_dataset(df):
     graphs = []
     for smiles, label in zip(df["Drug"], df["Y"]):
@@ -58,6 +58,6 @@ def build_graph_dataset(df):
 
 if __name__ == "__main__":
     train_df, valid_df, test_df = load_bbbp_splits()
-    print(f"Tailles -> Train: {len(train_df)}, Valid : {len(valid_df)}, Test: {len(test_df)}")
+    print(f"Sizes -> Train: {len(train_df)}, Valid : {len(valid_df)}, Test: {len(test_df)}")
     sample = smiles_to_graph(train_df["Drug"].iloc[0], train_df["Y"].iloc[0])
     print("Graph example: ", sample)

@@ -6,7 +6,7 @@ from sklearn.metrics import roc_auc_score
 
 from dataset import load_bbbp_splits
 
-#Conversion des SMILES en Morgan Fingerprints (vecteurs binaires)
+#SMILES molecule to Morgan Fingerprints binary vectors conversion
 def featurize_morgan(df, radius=2, fp_size=2048):
     mfpgen = rdFingerprintGenerator.GetMorganGenerator(radius=radius, fpSize=fp_size)
     X, y = [], []
