@@ -7,8 +7,8 @@ This repository implements and evaluates a Graph Neural Network (GNN) to predict
 The project runs on Python 3.10/3.11. Because `PyTDC` currently requires NumPy 1.x and bundles heavy single-cell genomics dependencies (`tiledbsoma`, `cellxgene-census`) that are unused for `BBB_Martins` and often fail to build on Windows, `requirements.txt` pins `numpy<2.0` alongside `PyTDC`'s lightweight runtime dependencies, and `PyTDC` is installed with `--no-deps`:
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/simonhuang1909/bbb-permeability-gnn.git
+cd bbb-permeability-gnn
 pip install -r requirements.txt
 pip install PyTDC --no-deps
 ```
